@@ -16,7 +16,7 @@ const { t } = useI18n();
         <span
           class="flex items-center justify-center text-xs font-medium transition-colors rounded-full size-6 tabular-nums"
           :class="{
-            'bg-n-brand text-white': index <= current,
+            'bg-n-brand text-n-brand-contrast': index <= current,
             'outline outline-1 -outline-offset-1 outline-n-weak text-n-slate-10':
               index > current,
           }"

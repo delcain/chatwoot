@@ -226,7 +226,9 @@ export const colors = {
     },
 
     black: '#000000',
-    brand: '#2781F6',
+    // Cuidado Digital: brand-orange-500; texto sobre ele usa brand-contrast (navy-950), branco não atinge AA
+    brand: '#FF7A00',
+    'brand-contrast': '#060C29',
     portal: 'var(--dynamic-portal-color)',
     'portal-soft': 'var(--dynamic-portal-color-soft)',
     'portal-faint': 'var(--dynamic-portal-color-faint)',

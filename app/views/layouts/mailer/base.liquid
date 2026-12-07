@@ -1,5 +1,5 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-br" style="font-family: Arial, Helvetica, sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
   <head>
     <meta name="viewport" content="width=device-width" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -17,7 +17,7 @@
         width: 100% !important;
         margin: 0;
         padding: 0;
-        background-color: #F4F7FB;
+        background-color: #F1F5F9;
       }
 
       table {
@@ -27,88 +27,89 @@
       }
 
       a {
-        color: #2781F6;
+        color: #B25300;
       }
 
       .email-container {
         width: 100%;
-        max-width: 640px;
+        max-width: 600px;
       }
 
       .main-card {
         width: 100%;
-        border: 1px solid #DCE7F5;
-        border-radius: 24px;
+        border-radius: 14px;
         background-color: #FFFFFF;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 1px 2px rgba(6, 12, 41, 0.04), 0 4px 16px -4px rgba(6, 12, 41, 0.08);
         overflow: hidden;
       }
 
-      .accent-bar {
-        height: 6px;
-        background-color: #2781F6;
-        font-size: 0;
-        line-height: 0;
-      }
-
       .content-wrap {
-        padding: 40px 36px 20px;
+        padding: 32px 32px 16px;
       }
 
       .footer {
         padding: 20px 8px 0;
         text-align: center;
         color: #64748B;
-        font-size: 13px;
-        line-height: 21px;
+        font-size: 12px;
+        line-height: 19px;
       }
 
       .footer a {
-        color: #2781F6;
+        color: #B25300;
         font-weight: 600;
         text-decoration: none;
       }
 
       @media only screen and (max-width: 640px) {
         h1 {
-          font-size: 28px !important;
-          line-height: 34px !important;
+          font-size: 24px !important;
+          line-height: 30px !important;
         }
 
         .page-wrap {
           padding: 24px 12px 32px !important;
         }
 
-        .main-card {
-          border-radius: 20px !important;
-        }
-
         .content-wrap {
-          padding: 32px 24px 18px !important;
+          padding: 28px 20px 12px !important;
         }
       }
     </style>
   </head>
 
+  {% comment %} Cuidado Digital: cabeçalho navy com logo, faixa laranja e rodapé em pt-BR (padrão dos e-mails do Connect). {% endcomment %}
   {% assign brand_name = global_config['BRAND_NAME'] %}
   {% if brand_name == nil %}
-    {% assign brand_name = 'Chatwoot' %}
+    {% assign brand_name = 'Cuidado Digital' %}
   {% endif %}
   {% assign brand_url = global_config['BRAND_URL'] %}
 
-  <body itemscope itemtype="http://schema.org/EmailMessage" style="font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,Helvetica,Arial,sans-serif; box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: none; width: 100% !important; line-height: 21px; background-color: #F4F7FB; margin: 0; padding: 0;" bgcolor="#F4F7FB">
-    <table class="body-wrap" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; background-color: #F4F7FB; margin: 0;" bgcolor="#F4F7FB">
+  <body itemscope itemtype="http://schema.org/EmailMessage" style="font-size: 14px; font-family: Arial, Helvetica, sans-serif; box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: none; width: 100% !important; line-height: 21px; background-color: #F1F5F9; color: #1E293B; margin: 0; padding: 0;" bgcolor="#F1F5F9">
+    <table class="body-wrap" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; background-color: #F1F5F9; margin: 0;" bgcolor="#F1F5F9">
       <tr style="margin: 0;">
         <td align="center" class="page-wrap" style="padding: 32px 16px 40px;" valign="top">
-          <table class="email-container" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 640px; margin: 0 auto;">
+          <table class="email-container" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 600px; margin: 0 auto;">
             <tr style="margin: 0;">
               <td style="margin: 0;">
-                <table class="main-card" role="presentation" width="100%" cellpadding="0" cellspacing="0" itemprop="action" itemscope itemtype="http://schema.org/ConfirmAction" style="width: 100%; border: 1px solid #DCE7F5; border-radius: 24px; background-color: #FFFFFF; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06); overflow: hidden;" bgcolor="#FFFFFF">
+                <table class="main-card" role="presentation" width="100%" cellpadding="0" cellspacing="0" itemprop="action" itemscope itemtype="http://schema.org/ConfirmAction" style="width: 100%; border-radius: 14px; background-color: #FFFFFF; box-shadow: 0 1px 2px rgba(6, 12, 41, 0.04), 0 4px 16px -4px rgba(6, 12, 41, 0.08); overflow: hidden;" bgcolor="#FFFFFF">
                   <tr style="margin: 0;">
-                    <td class="accent-bar" style="height: 6px; background-color: #2781F6; font-size: 0; line-height: 0;">&nbsp;</td>
+                    <td bgcolor="#060C29" style="background-color: #060C29; padding: 18px 32px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td style="padding-right: 12px; vertical-align: middle;">
+                            <img src="{{ brand_logo_url }}" width="70" height="32" alt="{{ brand_name }}" style="display: block; border: 0; outline: none; text-decoration: none; height: 32px; width: 70px; color: #FF7A00; font-size: 16px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;">
+                          </td>
+                          <td style="vertical-align: middle; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: bold; line-height: 1.2;">{{ brand_name }}</td>
+                        </tr>
+                      </table>
+                    </td>
                   </tr>
                   <tr style="margin: 0;">
-                    <td class="content-wrap" style="vertical-align: top; margin: 0; padding: 40px 36px 20px; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" valign="top">
+                    <td bgcolor="#FF7A00" style="height: 4px; background-color: #FF7A00; font-size: 0; line-height: 0;">&nbsp;</td>
+                  </tr>
+                  <tr style="margin: 0;">
+                    <td class="content-wrap" style="vertical-align: top; margin: 0; padding: 32px 32px 16px; font-family: Arial, Helvetica, sans-serif;" valign="top">
                       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width: 100%; margin: 0;">
                         {{ content_for_layout }}
                       </table>
@@ -119,21 +120,21 @@
             </tr>
             {% if brand_name != '' %}
               <tr style="margin: 0;">
-                <td class="footer" style="padding: 20px 8px 0; text-align: center; color: #64748B; font-size: 13px; line-height: 21px;">
-                  This email was sent by
+                <td class="footer" style="padding: 20px 8px 0; text-align: center; color: #64748B; font-size: 12px; line-height: 19px;">
+                  Mensagem automática enviada por
                   {% if brand_url != nil and brand_url != '' %}
-                    <a href="{{ brand_url }}" style="color: #2781F6; font-weight: 600; text-decoration: none;">{{ brand_name }}</a>.
+                    <a href="{{ brand_url }}" style="color: #B25300; font-weight: 600; text-decoration: none;">{{ brand_name }}</a>.
                   {% else %}
-                    <span style="color: #0F172A; font-weight: 600;">{{ brand_name }}</span>.
+                    <span style="color: #262F65; font-weight: 600;">{{ brand_name }}</span>.
                   {% endif %}
                 </td>
               </tr>
             {% endif %}
             {% if notification_settings_url != nil and notification_settings_url != '' %}
               <tr style="margin: 0;">
-                <td class="footer" style="padding: 8px 8px 0; text-align: center; color: #64748B; font-size: 13px; line-height: 21px;">
-                  You're receiving this email because email notifications are enabled for your account.
-                  <a href="{{ notification_settings_url }}" style="color: #2781F6; font-weight: 600; text-decoration: none;">Manage notification preferences</a>.
+                <td class="footer" style="padding: 8px 8px 0; text-align: center; color: #64748B; font-size: 12px; line-height: 19px;">
+                  Você recebe este e-mail porque as notificações por e-mail estão ativas na sua conta.
+                  <a href="{{ notification_settings_url }}" style="color: #B25300; font-weight: 600; text-decoration: none;">Gerenciar preferências de notificação</a>.
                 </td>
               </tr>
             {% endif %}
