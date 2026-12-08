@@ -15,3 +15,6 @@ vendor/bundle
 .DS_Store
 *.swp
 *~
+
+# Matrizes da marca (não servidas; versões web ficam em public/brand-assets)
+brand
