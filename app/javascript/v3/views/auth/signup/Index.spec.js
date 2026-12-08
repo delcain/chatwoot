@@ -35,6 +35,9 @@ const mountComponent = props =>
         },
       },
       stubs: {
+        AuthShell: {
+          template: '<div><slot /></div>',
+        },
         RouterLink: {
           template: '<a><slot /></a>',
         },
