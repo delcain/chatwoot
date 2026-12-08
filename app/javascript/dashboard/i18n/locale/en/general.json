@@ -15,5 +15,11 @@
   "CHOICE_TOGGLE": {
     "YES": "Yes",
     "NO": "No"
+  },
+  "TOPBAR": {
+    "COLOR_SCHEME": {
+      "SWITCH_TO_DARK": "Switch to dark mode",
+      "SWITCH_TO_LIGHT": "Switch to light mode"
+    }
   }
 }

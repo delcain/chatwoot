@@ -15,5 +15,11 @@
   "CHOICE_TOGGLE": {
     "YES": "Sim",
     "NO": "Não"
+  },
+  "TOPBAR": {
+    "COLOR_SCHEME": {
+      "SWITCH_TO_DARK": "Mudar para o modo escuro",
+      "SWITCH_TO_LIGHT": "Mudar para o modo claro"
+    }
   }
 }
