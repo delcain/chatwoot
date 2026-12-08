@@ -6,9 +6,10 @@ import {
   getMfaSignInURL,
 } from '../../../helpers/AuthHelper';
 import Spinner from 'shared/components/Spinner.vue';
+import AuthShell from '../../../components/AuthShell/AuthShell.vue';
 
 export default {
-  components: { Spinner },
+  components: { AuthShell, Spinner },
   props: {
     ssoAccountId: { type: String, default: '' },
     confirmationToken: {
@@ -50,10 +51,10 @@ export default {
 </script>
 
 <template>
-  <div
-    class="flex items-center justify-center min-h-screen h-full bg-n-background w-full"
-  >
-    <Spinner color-scheme="primary" size="" />
-    <div class="ml-2 text-n-slate-11">{{ $t('CONFIRM_EMAIL') }}</div>
-  </div>
+  <AuthShell>
+    <div class="flex items-center gap-2">
+      <Spinner color-scheme="primary" size="" />
+      <p class="text-n-slate-11">{{ $t('CONFIRM_EMAIL') }}</p>
+    </div>
+  </AuthShell>
 </template>
