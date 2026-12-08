@@ -229,6 +229,9 @@ export const colors = {
     // Cuidado Digital: brand-orange-500; texto sobre ele usa brand-contrast (navy-950), branco não atinge AA
     brand: '#FF7A00',
     'brand-contrast': '#060C29',
+    // Cuidado Digital: navy fixo (não muda com o tema) para áreas sempre escuras, como a coluna da marca no login
+    'brand-navy': '#060C29',
+    'brand-navy-soft': '#4352A3',
     portal: 'var(--dynamic-portal-color)',
     'portal-soft': 'var(--dynamic-portal-color-soft)',
     'portal-faint': 'var(--dynamic-portal-color-faint)',

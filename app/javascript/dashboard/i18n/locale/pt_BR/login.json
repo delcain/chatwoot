@@ -38,5 +38,12 @@
         "ERROR_MESSAGE": "A autenticação SSO falhou. Verifique suas credenciais e tente novamente."
       }
     }
+  },
+  "AUTH_SHELL": {
+    "TAGLINE": "Todas as conversas dos seus clientes em um só lugar.",
+    "DESCRIPTION": "WhatsApp, site e e-mail atendidos pela sua equipe, com histórico, automações e relatórios.",
+    "TERMS": "Termos de Uso",
+    "PRIVACY": "Política de Privacidade",
+    "COPYRIGHT": "© {year} {name}"
   }
 }

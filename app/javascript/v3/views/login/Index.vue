@@ -22,6 +22,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import MfaVerification from 'dashboard/components/auth/MfaVerification.vue';
 import MfaEnforcedSetup from 'dashboard/components/auth/MfaEnforcedSetup.vue';
 import SessionLimitOverlay from 'dashboard/components/auth/SessionLimitOverlay.vue';
+import AuthShell from '../../components/AuthShell/AuthShell.vue';
 
 const ERROR_MESSAGES = {
   'no-account-found': 'LOGIN.OAUTH.NO_ACCOUNT_FOUND',
@@ -37,6 +38,7 @@ const AUTH_ERROR_TOAST_DURATION = 6000;
 
 export default {
   components: {
+    AuthShell,
     FormInput,
     GoogleOAuthButton,
     Spinner,
@@ -397,34 +399,21 @@ export default {
 </script>
 
 <template>
-  <main
-    class="flex flex-col w-full min-h-screen py-20 bg-n-brand/5 dark:bg-n-background sm:px-6 lg:px-8"
-  >
-    <section class="max-w-5xl mx-auto">
-      <img
-        :src="globalConfig.logo"
-        :alt="globalConfig.installationName"
-        class="block w-auto h-8 mx-auto dark:hidden"
-      />
-      <img
-        v-if="globalConfig.logoDark"
-        :src="globalConfig.logoDark"
-        :alt="globalConfig.installationName"
-        class="hidden w-auto h-8 mx-auto dark:block"
-      />
-      <h2 class="mt-6 text-3xl font-medium text-center text-n-slate-12">
+  <AuthShell>
+    <section>
+      <h1 class="text-2xl font-semibold tracking-tight text-n-slate-12">
         {{ replaceInstallationName($t('LOGIN.TITLE')) }}
-      </h2>
-      <p v-if="showSignupLink" class="mt-3 text-sm text-center text-n-slate-11">
+      </h1>
+      <p v-if="showSignupLink" class="mt-2 text-sm text-n-slate-11">
         {{ $t('COMMON.OR') }}
-        <router-link :to="signupRoute" class="lowercase text-link text-n-brand">
+        <router-link :to="signupRoute" class="lowercase text-link">
           {{ $t('LOGIN.CREATE_NEW_ACCOUNT') }}
         </router-link>
       </p>
     </section>
 
     <!-- Session Limit Section -->
-    <section v-if="sessionsLimitReached" class="mt-11">
+    <section v-if="sessionsLimitReached" class="mt-8">
       <SessionLimitOverlay
         :sessions="limitedSessions"
         @revoke="handleSessionRevoke"
@@ -434,7 +423,7 @@ export default {
     </section>
 
     <!-- MFA Verification Section -->
-    <section v-else-if="mfaRequired" class="mt-11">
+    <section v-else-if="mfaRequired" class="mt-8">
       <MfaVerification
         :mfa-token="mfaToken"
         :verification-channel="verificationChannel"
@@ -445,7 +434,7 @@ export default {
     </section>
 
     <!-- Enforced MFA Setup Section -->
-    <section v-else-if="mfaSetupRequired" class="mt-11">
+    <section v-else-if="mfaSetupRequired" class="mt-8">
       <MfaEnforcedSetup
         :mfa-setup-token="mfaSetupToken"
         :provisioning-url="mfaProvisioningUrl"
@@ -458,11 +447,8 @@ export default {
     <!-- Regular Login Section -->
     <section
       v-else
-      class="bg-white shadow sm:mx-auto mt-11 sm:w-full sm:max-w-lg dark:bg-n-solid-2 p-11 sm:shadow-lg sm:rounded-lg"
-      :class="{
-        'mb-8 mt-15': !showGoogleOAuth,
-        'animate-wiggle': loginApi.hasErrored,
-      }"
+      class="mt-8"
+      :class="{ 'animate-wiggle': loginApi.hasErrored }"
     >
       <div v-if="!email">
         <div class="flex flex-col gap-4">
@@ -542,5 +528,5 @@ export default {
         <Spinner color-scheme="primary" size="" />
       </div>
     </section>
-  </main>
+  </AuthShell>
 </template>

@@ -1,5 +1,7 @@
 <script>
 import SnackbarContainer from './components/SnackBar/Container.vue';
+import { LocalStorage } from 'shared/helpers/localStorage';
+import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 
 export default {
   components: { SnackbarContainer },
@@ -12,26 +14,26 @@ export default {
     this.setLocale(window.chatwootConfig.selectedLocale);
   },
   methods: {
+    // Follows the scheme chosen in the dashboard (topbar toggle or command bar),
+    // and the operating system while it is set to auto.
     setColorTheme() {
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        this.theme = 'dark';
-        document.documentElement.classList.add('dark');
-      } else {
-        this.theme = 'light';
-        document.documentElement.classList.remove('dark');
-      }
+      const isOSOnDarkMode = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      ).matches;
+      const selectedScheme =
+        LocalStorage.get(LOCAL_STORAGE_KEYS.COLOR_SCHEME) || 'auto';
+      const isDark =
+        selectedScheme === 'dark' ||
+        (selectedScheme === 'auto' && isOSOnDarkMode);
+
+      this.theme = isDark ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', isDark);
     },
     listenToThemeChanges() {
       const mql = window.matchMedia('(prefers-color-scheme: dark)');
 
-      mql.onchange = e => {
-        if (e.matches) {
-          this.theme = 'dark';
-          document.documentElement.classList.add('dark');
-        } else {
-          this.theme = 'light';
-          document.documentElement.classList.remove('dark');
-        }
+      mql.onchange = () => {
+        this.setColorTheme();
       };
     },
     setLocale(locale) {
@@ -70,7 +72,7 @@ body {
 }
 
 .text-link {
-  @apply text-n-brand font-medium hover:text-n-blue-10;
+  @apply text-n-blue-11 font-medium hover:text-n-blue-12;
 }
 
 .v-popper--theme-tooltip .v-popper__inner {
