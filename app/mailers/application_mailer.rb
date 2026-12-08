@@ -70,6 +70,13 @@ class ApplicationMailer < ActionMailer::Base
     I18n.available_locales.map(&:to_s).include?(account.locale) ? account.locale : nil
   end
 
+  # Mailers without an account (Devise, device verification, SMTP test...) follow the
+  # installation language set in DEFAULT_LOCALE instead of falling back to English.
+  def installation_default_locale
+    locale = ENV.fetch('DEFAULT_LOCALE', nil)
+    I18n.available_locales.map(&:to_s).include?(locale) ? locale : nil
+  end
+
   def ensure_current_account(account)
     Current.reset
     Current.account = account if account.present?
@@ -77,6 +84,7 @@ class ApplicationMailer < ActionMailer::Base
 
   def switch_locale(&)
     locale ||= locale_from_account(Current.account)
+    locale ||= installation_default_locale
     locale ||= I18n.default_locale
     # ensure locale won't bleed into other requests
     # https://guides.rubyonrails.org/i18n.html#managing-the-locale-across-requests

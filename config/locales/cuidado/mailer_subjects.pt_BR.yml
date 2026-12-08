@@ -1,0 +1,34 @@
+pt_BR:
+  mailer_subjects:
+    agent_notifications:
+      conversation_creation: '%{agent_name}, nova conversa [ID - %{display_id}] criada em %{inbox_name}'
+      conversation_assignment: '%{agent_name}, a conversa [ID - %{display_id}] foi atribuída a você'
+      conversation_mention: '%{agent_name}, você foi mencionado na conversa [ID - %{display_id}]'
+      assigned_conversation_new_message: '%{agent_name}, nova mensagem na sua conversa atribuída [ID - %{display_id}]'
+      participating_conversation_new_message: '%{agent_name}, nova mensagem em uma conversa da qual você participa [ID - %{display_id}]'
+      sla_missed_first_response: 'A conversa [ID - %{display_id}] descumpriu o SLA de primeira resposta'
+      sla_missed_next_response: 'A conversa [ID - %{display_id}] descumpriu o SLA de próxima resposta'
+      sla_missed_resolution: 'A conversa [ID - %{display_id}] descumpriu o SLA de tempo de resolução'
+      voice_call_missed: '%{agent_name}, chamada perdida de %{contact_name} em %{inbox_name}'
+      unknown_contact: 'um contato'
+    team_notifications:
+      automation_conversation_creation: 'E-mail enviado por uma regra de automação'
+    administrator_notifications:
+      account_deletion_user_initiated: 'A exclusão da sua conta foi agendada'
+      account_deletion_for_inactivity: 'A sua conta será excluída por inatividade'
+      contact_import_complete: 'Importação de contatos concluída'
+      contact_import_failed: 'A importação de contatos falhou'
+      contact_export_complete: 'A exportação dos seus contatos está pronta para download'
+      automation_rule_disabled: 'Regra de automação desativada por erros de validação'
+      account_deleted: 'Aviso de exclusão da conta %{account_id} - %{account_name}'
+      facebook_disconnect: 'A conexão com a sua página do Facebook expirou'
+      instagram_disconnect: 'A conexão com o seu Instagram expirou'
+      tiktok_disconnect: 'A conexão com o seu TikTok expirou'
+      whatsapp_disconnect: 'A conexão com o seu WhatsApp expirou'
+      email_disconnect: 'A sua caixa de entrada de e-mail foi desconectada. Atualize as credenciais de SMTP/IMAP'
+      slack_disconnect: 'A sua integração com o Slack expirou'
+      dialogflow_disconnect: 'A sua integração com o Dialogflow foi desconectada'
+      openai_disconnect: 'A sua integração com a OpenAI foi desconectada'
+    device_verification:
+      verification_code: 'Seu código de verificação do %{brand_name}'
+      new_device: 'Um novo dispositivo entrou na sua conta do %{brand_name}'

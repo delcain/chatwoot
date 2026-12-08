@@ -1,0 +1,10 @@
+<p>Olá, {{ user.available_name | escape }},</p>
+
+<p>
+  A conversa #{{conversation.display_id}} em {{ inbox.name | escape }}
+  descumpriu o SLA de tempo de resolução da política {{ sla_policy.name | escape }}.
+</p>
+
+<p>
+<a href="{{action_url}}">Atenda o quanto antes.</a>
+</p>

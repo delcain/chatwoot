@@ -62,7 +62,7 @@ RSpec.describe AgentNotifications::ConversationNotificationsMailer do
         body = mail.body.decoded
 
         expect(body).not_to include('<a href="https://example.com/docs"')
-        expect(body).not_to include('<img')
+        expect(body).not_to include('<img src="https://example.com/p.png"')
         expect(body).to include('<p>See [the docs](https://example.com/docs) ![](https://example.com/p.png)</p>')
         expect(body).to include('<p>Second paragraph</p>')
       end

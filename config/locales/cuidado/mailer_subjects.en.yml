@@ -1,0 +1,36 @@
+# Cuidado Digital: email subjects that upstream hardcodes in the mailers, moved here so they can be translated.
+# Kept in a separate folder so upstream updates of en.yml/pt_BR.yml (Crowdin) do not conflict with these keys.
+en:
+  mailer_subjects:
+    agent_notifications:
+      conversation_creation: '%{agent_name}, A new conversation [ID - %{display_id}] has been created in %{inbox_name}.'
+      conversation_assignment: '%{agent_name}, A new conversation [ID - %{display_id}] has been assigned to you.'
+      conversation_mention: '%{agent_name}, You have been mentioned in conversation [ID - %{display_id}]'
+      assigned_conversation_new_message: '%{agent_name}, New message in your assigned conversation [ID - %{display_id}].'
+      participating_conversation_new_message: '%{agent_name}, New message in your participating conversation [ID - %{display_id}].'
+      sla_missed_first_response: 'Conversation [ID - %{display_id}] missed SLA for first response'
+      sla_missed_next_response: 'Conversation [ID - %{display_id}] missed SLA for next response'
+      sla_missed_resolution: 'Conversation [ID - %{display_id}] missed SLA for resolution time'
+      voice_call_missed: '%{agent_name}, Missed call from %{contact_name} in %{inbox_name}'
+      unknown_contact: 'a contact'
+    team_notifications:
+      automation_conversation_creation: 'This email has been sent via automation rule actions.'
+    administrator_notifications:
+      account_deletion_user_initiated: 'Your Chatwoot account deletion has been scheduled'
+      account_deletion_for_inactivity: 'Your Chatwoot account is scheduled for deletion due to inactivity'
+      contact_import_complete: 'Contact Import Completed'
+      contact_import_failed: 'Contact Import Failed'
+      contact_export_complete: "Your contact's export file is available to download."
+      automation_rule_disabled: 'Automation rule disabled due to validation errors.'
+      account_deleted: 'Account Deletion Notice for %{account_id} - %{account_name}'
+      facebook_disconnect: 'Your Facebook page connection has expired'
+      instagram_disconnect: 'Your Instagram connection has expired'
+      tiktok_disconnect: 'Your TikTok connection has expired'
+      whatsapp_disconnect: 'Your Whatsapp connection has expired'
+      email_disconnect: 'Your email inbox has been disconnected. Please update the credentials for SMTP/IMAP'
+      slack_disconnect: 'Your Slack integration has expired'
+      dialogflow_disconnect: 'Your Dialogflow integration was disconnected'
+      openai_disconnect: 'Your OpenAI integration was disconnected'
+    device_verification:
+      verification_code: 'Your %{brand_name} verification code'
+      new_device: 'A new device signed in to your %{brand_name} account'

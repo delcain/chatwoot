@@ -1,0 +1,17 @@
+<p>Olá,</p>
+
+<p>A importação de contatos foi concluída. Confira a aba Contatos para ver os contatos importados.</p>
+
+<p>Registros importados: {{meta['imported_contacts']}}</p>
+
+<p>Registros com falha: {{meta['failed_contacts']}}</p>
+
+{% if meta['failed_contacts'] == 0 %}
+  <p>
+    <a href="{{action_url}}">Clique aqui</a> para ver os contatos importados.
+  </p>
+{% else %}
+  <p>
+  <a href="{{ action_url }}" target="_blank">Clique aqui</a> para ver os registros com falha.
+  </p>
+{% endif %}

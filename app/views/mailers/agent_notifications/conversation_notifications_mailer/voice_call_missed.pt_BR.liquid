@@ -1,0 +1,9 @@
+<p>Olá, {{ user.available_name | escape }},</p>
+
+<p>
+  Você perdeu uma chamada de {{ conversation.contact_name | escape }} em {{ inbox.name | escape }}.
+</p>
+
+<p>
+<a href="{{action_url}}">Ver a conversa</a>
+</p>
