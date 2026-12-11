@@ -42,6 +42,8 @@ class Attachment < ApplicationRecord
   belongs_to :message
   has_one_attached :file
   before_save :set_extension
+  # Must be declared after has_one_attached so it runs after ActiveStorage's own after_save.
+  after_save :upload_file_before_commit
   validate :acceptable_file
   validate :file_blob_within_account, if: -> { attachment_changes['file']&.attachable.is_a?(String) }
   validates :external_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
@@ -81,6 +83,19 @@ class Attachment < ApplicationRecord
   end
 
   private
+
+  # ActiveStorage uploads the file in the attachment's after_commit, which runs after the
+  # message's after_create_commit (records commit in the order they were saved). The
+  # MESSAGE_CREATED broadcast then reaches the dashboard before the object exists in
+  # remote storage (S3), so audio/thumbnails 404 until the page is reloaded. Uploading
+  # here, still inside the transaction, guarantees the file exists before any broadcast.
+  def upload_file_before_commit
+    change = attachment_changes['file']
+    return unless change.is_a?(ActiveStorage::Attached::Changes::CreateOne)
+
+    change.upload
+    attachment_changes.delete('file')
+  end
 
   def metadata_for_file_type
     case file_type.to_sym
