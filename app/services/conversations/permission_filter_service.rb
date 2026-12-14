@@ -11,7 +11,7 @@ class Conversations::PermissionFilterService
   def perform
     return conversations if user_role == 'administrator'
 
-    accessible_conversations
+    Conversations::TeamVisibility.new(account).filter(accessible_conversations, user)
   end
 
   private

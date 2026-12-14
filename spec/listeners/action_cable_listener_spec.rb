@@ -38,6 +38,54 @@ describe ActionCableListener do
     end
   end
 
+  describe 'accounts that restrict conversations by team' do
+    let(:team) { create(:team, account: account, allow_auto_assign: false) }
+    let!(:outsider) { create(:user, account: account, role: :agent) }
+    let(:event) { Events::Base.new(:'team.changed', Time.zone.now, conversation: conversation) }
+
+    before do
+      create(:inbox_member, inbox: inbox, user: outsider)
+      create(:team_member, team: team, user: agent)
+      conversation.update!(team: team)
+      allow(ActionCableBroadcastJob).to receive(:perform_later)
+    end
+
+    it 'sends updates only to who sees the conversation and tells the others to drop it' do
+      account.update!(restrict_conversations_by_team: true)
+
+      listener.team_changed(event)
+
+      expect(ActionCableBroadcastJob).to have_received(:perform_later).with(
+        a_collection_containing_exactly(agent.pubsub_token, admin.pubsub_token), 'team.changed', anything
+      )
+      expect(ActionCableBroadcastJob).to have_received(:perform_later).with(
+        [outsider.pubsub_token], 'conversation.access_revoked', { id: conversation.display_id, account_id: account.id }
+      )
+    end
+
+    it 'does not send messages to agents of other teams' do
+      account.update!(restrict_conversations_by_team: true)
+      message = create(:message, conversation: conversation, account: account, inbox: inbox, message_type: 'outgoing')
+
+      listener.message_created(Events::Base.new(:'message.created', Time.zone.now, message: message))
+
+      expect(ActionCableBroadcastJob).to have_received(:perform_later).with(
+        a_collection_including(agent.pubsub_token, admin.pubsub_token), 'message.created', any_args
+      ).at_least(:once)
+      expect(ActionCableBroadcastJob).not_to have_received(:perform_later).with(
+        a_collection_including(outsider.pubsub_token), 'message.created', any_args
+      )
+    end
+
+    it 'keeps sending to every inbox member when the rule is off' do
+      listener.team_changed(event)
+
+      expect(ActionCableBroadcastJob).to have_received(:perform_later).once.with(
+        a_collection_containing_exactly(agent.pubsub_token, outsider.pubsub_token, admin.pubsub_token), 'team.changed', anything
+      )
+    end
+  end
+
   describe '#account_cache_invalidated' do
     let!(:event) do
       Events::Base.new(

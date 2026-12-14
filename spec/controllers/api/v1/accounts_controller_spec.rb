@@ -592,6 +592,18 @@ RSpec.describe 'Accounts API', type: :request do
         end
       end
 
+      it 'turns the team restriction of conversations on and off' do
+        [true, false].each do |enabled|
+          patch "/api/v1/accounts/#{account.id}",
+                params: { restrict_conversations_by_team: enabled },
+                headers: admin.create_new_auth_token,
+                as: :json
+
+          expect(response.parsed_body.dig('settings', 'restrict_conversations_by_team')).to be(enabled)
+          expect(account.reload.restrict_conversations_by_team).to be(enabled)
+        end
+      end
+
       it 'updates onboarding step to invite_team if onboarding step is present in account custom attributes' do
         account.update(custom_attributes: { onboarding_step: 'account_update' })
         patch "/api/v1/accounts/#{account.id}",

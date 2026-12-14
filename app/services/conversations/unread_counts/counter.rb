@@ -16,6 +16,9 @@ class Conversations::UnreadCounts::Counter
   def perform
     return with_filtered_counts(empty_counts, build: false) if permission_mode == :none
 
+    team_visible_counter = ::Conversations::UnreadCounts::TeamVisibleCounter.new(account: account, user: user)
+    return with_filtered_counts(team_visible_counter.perform) if !account_user&.administrator? && team_visible_counter.enabled?
+
     ensure_base_cache!
     ensure_assignment_cache! if assignment_mode?
 

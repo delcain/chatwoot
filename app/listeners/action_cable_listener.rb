@@ -1,5 +1,6 @@
 class ActionCableListener < BaseListener
   include Events::Types
+  include ConversationAudience
 
   def notification_created(event)
     notification, account, unread_count, count = extract_notification_and_account(event)
@@ -91,10 +92,12 @@ class ActionCableListener < BaseListener
 
   def assignee_changed(event)
     broadcast_to_inbox_members(event, ASSIGNEE_CHANGED, automatic_assignment: automatic_assignment?(event))
+    broadcast_access_revoked(event)
   end
 
   def team_changed(event)
     broadcast_to_inbox_members(event, TEAM_CHANGED)
+    broadcast_access_revoked(event)
   end
 
   def conversation_contact_changed(event)
@@ -181,10 +184,6 @@ class ActionCableListener < BaseListener
 
   def contact_tokens(contact_inboxes)
     contact_inboxes.filter_map(&:pubsub_token)
-  end
-
-  def inbox_user_tokens(conversation)
-    user_tokens(conversation.account, conversation.inbox.members)
   end
 
   # Whoever is typing does not get their own typing event

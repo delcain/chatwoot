@@ -176,7 +176,7 @@ export const mutations = {
 
   [types.ASSIGN_TEAM](_state, { team, conversationId }) {
     const [chat] = _state.allConversations.filter(c => c.id === conversationId);
-    chat.meta.team = team;
+    if (chat) chat.meta.team = team;
   },
 
   [types.UPDATE_CONVERSATION_LAST_ACTIVITY](

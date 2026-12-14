@@ -519,6 +519,11 @@ const actions = {
     }
   },
 
+  // The conversation still exists, but the current user can no longer see it
+  removeConversation({ commit }, conversationId) {
+    commit(types.DELETE_CONVERSATION, conversationId);
+  },
+
   addConversation({ commit, state, dispatch, rootState }, conversation) {
     const { currentInbox, appliedFilters } = state;
     const {

@@ -126,11 +126,11 @@ class SearchService
   end
 
   def permission_filter_required?
-    !should_skip_inbox_filtering?
+    !should_skip_inbox_filtering? || restricted_conversation_access?
   end
 
   def restricted_conversation_access?
-    false
+    !account_user.administrator? && Conversations::TeamVisibility.new(current_account).enabled?
   end
 
   def apply_message_filters(query)

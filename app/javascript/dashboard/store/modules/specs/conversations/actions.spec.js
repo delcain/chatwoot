@@ -811,6 +811,14 @@ describe('#deleteMessage', () => {
     expect(commit.mock.calls).toEqual([]);
   });
 
+  describe('#removeConversation', () => {
+    it('drops the conversation without calling the API', () => {
+      actions.removeConversation({ commit }, 1);
+      expect(commit.mock.calls).toEqual([[types.DELETE_CONVERSATION, 1]]);
+      expect(axios.delete).not.toHaveBeenCalled();
+    });
+  });
+
   describe('#deleteConversation', () => {
     it('send correct actions if API is success', async () => {
       axios.delete.mockResolvedValue({

@@ -14,7 +14,7 @@ class ConversationPolicy < ApplicationPolicy
   private
 
   def agent_can_view_conversation?
-    inbox_access? || team_access?
+    (inbox_access? || team_access?) && Conversations::TeamVisibility.new(record.account).visible_to?(record, user)
   end
 
   def administrator?

@@ -24,34 +24,40 @@ class Conversations::UnreadCounts::Builder
     build_assignment!
   end
 
+  def unread_memberships(conversations)
+    memberships_for(unread_conversations(conversations))
+  end
+
   private
 
   def write_memberships(assignment:)
-    unread_conversations.in_batches(of: BATCH_SIZE) do |relation|
+    unread_conversations(account.conversations).in_batches(of: BATCH_SIZE) do |relation|
       relation = relation.where(assignee_agent_bot_id: nil) if assignment
-      columns = %i[id inbox_id assignee_id cached_label_list team_id]
-      memberships = relation.pluck(*columns).map do |id, inbox_id, assignee_id, cached_label_list, team_id|
-        {
-          conversation_id: id,
-          inbox_id: inbox_id,
-          assignee_id: assignee_id,
-          team_id: team_id,
-          label_ids: label_ids_for(cached_label_list)
-        }
-      end
 
-      store.add_memberships(account_id: account.id, memberships: memberships, assignment: assignment)
+      store.add_memberships(account_id: account.id, memberships: memberships_for(relation), assignment: assignment)
     end
   end
 
-  def unread_conversations
-    account.conversations
-           .open
-           .joins(:messages)
-           .merge(Message.incoming.reorder(nil))
-           .where(messages: { account_id: account.id })
-           .where(unread_since_last_seen_condition)
-           .distinct
+  def memberships_for(relation)
+    columns = %i[id inbox_id assignee_id cached_label_list team_id]
+    relation.pluck(*columns).map do |id, inbox_id, assignee_id, cached_label_list, team_id|
+      {
+        conversation_id: id,
+        inbox_id: inbox_id,
+        assignee_id: assignee_id,
+        team_id: team_id,
+        label_ids: label_ids_for(cached_label_list)
+      }
+    end
+  end
+
+  def unread_conversations(conversations)
+    conversations.open
+                 .joins(:messages)
+                 .merge(Message.incoming.reorder(nil))
+                 .where(messages: { account_id: account.id })
+                 .where(unread_since_last_seen_condition)
+                 .distinct
   end
 
   def unread_since_last_seen_condition

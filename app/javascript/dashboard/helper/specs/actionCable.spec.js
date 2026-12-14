@@ -104,6 +104,17 @@ describe('ActionCableConnector - Copilot Tests', () => {
     });
   });
 
+  describe('conversation.access_revoked', () => {
+    it('drops the conversation from the screen', () => {
+      actionCable.onReceived({
+        event: 'conversation.access_revoked',
+        data: { id: 12, account_id: 1 },
+      });
+
+      expect(mockDispatch).toHaveBeenCalledWith('removeConversation', 12);
+    });
+  });
+
   describe('monitor.updated', () => {
     it('forwards updates for the active account', () => {
       const data = { account_id: 1, monitor_id: 2, data_revision: 3 };
