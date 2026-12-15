@@ -912,6 +912,29 @@ RSpec.describe ConversationReplyMailer do
       end
     end
 
+    context 'when the e-mail inbox has no SMTP of its own (sends through the installation SMTP)' do
+      let(:channel) { create(:channel_email, account: account, email: 'suporte@cliente.test', imap_enabled: false, verified_for_sending: true) }
+      let(:conversation) { create(:conversation, assignee: agent, inbox: channel.inbox, account: account).reload }
+      let(:message) { create(:message, conversation: conversation, account: account, message_type: 'outgoing', content: 'Resposta') }
+
+      it 'uses the account support e-mail while Connect has not verified the domain' do
+        mail = described_class.email_reply(message)
+        expect(mail.from).not_to include('suporte@cliente.test')
+      end
+
+      it 'uses the inbox address once Connect lists the domain as verified' do
+        account.update!(custom_attributes: account.custom_attributes.merge('connect_verified_sending_domains' => ['Cliente.test']))
+        mail = described_class.email_reply(message)
+        expect(mail.from).to eq(['suporte@cliente.test'])
+        expect(mail.delivery_method.settings).to be_empty
+      end
+
+      it 'ignores a verified domain that is not the inbox domain' do
+        account.update!(custom_attributes: { 'connect_verified_sending_domains' => ['outro.test'] })
+        expect(described_class.email_reply(message).from).not_to include('suporte@cliente.test')
+      end
+    end
+
     context 'when custom domain and email is not enabled' do
       let(:inbox) { create(:inbox, account: account) }
       let(:inbox_member) { create(:inbox_member, user: agent, inbox: inbox) }
