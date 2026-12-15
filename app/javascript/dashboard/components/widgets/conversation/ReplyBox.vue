@@ -30,6 +30,7 @@ import { MESSAGE_MAX_LENGTH } from 'shared/helpers/MessageTypeHelper';
 import { isComposing } from 'shared/helpers/KeyboardHelpers';
 import inboxMixin, { INBOX_FEATURES } from 'shared/mixins/inboxMixin';
 import { trimContent, debounce, getRecipients } from '@chatwoot/utils';
+import { withoutOwnDomain } from 'dashboard/helper/ownDomainRecipients';
 import wootConstants from 'dashboard/constants/globals';
 import {
   extractQuotedEmailText,
@@ -1300,8 +1301,8 @@ export default {
       );
 
       this.toEmails = to.join(', ');
-      this.ccEmails = cc.join(', ');
-      this.bccEmails = bcc.join(', ');
+      this.ccEmails = withoutOwnDomain(cc, inboxEmail).join(', ');
+      this.bccEmails = withoutOwnDomain(bcc, inboxEmail).join(', ');
     },
     fetchAndSetReplyTo() {
       const replyStorageKey = LOCAL_STORAGE_KEYS.MESSAGE_REPLY_TO;
