@@ -888,6 +888,30 @@ RSpec.describe ConversationReplyMailer do
       end
     end
 
+    context 'when an e-mail inbox receives by forwarding (no IMAP) and inbound e-mails are on' do
+      let(:channel) { create(:channel_email, account: account, email: 'suporte@cliente.test', imap_enabled: false) }
+      let(:conversation) { create(:conversation, assignee: agent, inbox: channel.inbox, account: account).reload }
+      let(:message) { create(:message, conversation: conversation, account: account, message_type: 'outgoing', content: 'Resposta') }
+
+      before do
+        account.update!(domain: 'inbound.example.com')
+        account.enable_features('inbound_emails')
+        account.save!
+      end
+
+      it 'answers to the inbox address instead of reply+uuid, keeping the conversation in In-Reply-To' do
+        mail = described_class.email_reply(message)
+        expect(mail.reply_to).to eq(['suporte@cliente.test'])
+        expect(mail['REPLY-TO'].value).not_to include('reply+')
+        expect(mail.in_reply_to).to include(conversation.uuid)
+      end
+
+      it 'does the same in the summary e-mail' do
+        mail = described_class.reply_with_summary(conversation, message.id).deliver_now
+        expect(mail.reply_to).to eq(['suporte@cliente.test'])
+      end
+    end
+
     context 'when custom domain and email is not enabled' do
       let(:inbox) { create(:inbox, account: account) }
       let(:inbox_member) { create(:inbox_member, user: agent, inbox: inbox) }

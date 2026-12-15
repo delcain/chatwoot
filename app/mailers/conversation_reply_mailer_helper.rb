@@ -112,6 +112,10 @@ module ConversationReplyMailerHelper
     return Email::ReplyToBuilder.new(inbox: @inbox, message: current_message).build if @account.feature_enabled?(:reply_mailer_migration)
 
     return @channel.email if email_imap_enabled? || @message&.forwarded?
+    # Cuidado Digital: an e-mail inbox answers to its own address (as upstream's Email::ReplyToBuilder does), never to
+    # reply+<uuid>@<inbound domain>: the Connect e-mail gateway only delivers each inbox's forward address. The reply
+    # comes back through the client's forwarding and In-Reply-To keeps it in the same conversation.
+    return channel_email_with_name if @inbox.inbox_type == 'Email'
 
     reply_email
   end
